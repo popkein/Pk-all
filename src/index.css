@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pk-bg: #050806;
+    --pk-surface: #0b110d;
+    --pk-surface-elevated: #111a14;
+    --pk-border: rgba(0, 255, 102, 0.14);
+    --pk-green: #00ff66;
+    --pk-green-soft: #00e676;
+    --pk-orange: #ff7a00;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--pk-bg);
+    color: #f2f7f4;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pkRingBeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(0, 255, 102, 0.55);
+  }
+  50% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 10px rgba(0, 255, 102, 0);
+  }
+}
+
+.animate-ring-beat {
+  animation: pkRingBeat 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes orangeOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orange-orbit {
+  animation: orangeOrbit 0.9s linear infinite;
+}
+
+@keyframes orangeOrbitReverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-orange-orbit-reverse {
+  animation: orangeOrbitReverse 1.55s linear infinite;
+}
+
+@keyframes mirrorSheen {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-mirror-sheen {
+  animation: mirrorSheen 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mirrorCrackDraw {
+  0% {
+    stroke-dashoffset: 160;
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+.animate-mirror-crack {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  animation: mirrorCrackDraw 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes mirrorShake {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-3px, 2px) scale(1.03); }
+  45% { transform: translate(3px, -2px) scale(1.04); }
+  70% { transform: translate(-2px, -3px) scale(1.02); }
+}
+
+.animate-mirror-shake {
+  animation: mirrorShake 0.22s ease-out both;
+}
+
+@keyframes crackFlash {
+  0% { opacity: 0; transform: scale(0.75); }
+  35% { opacity: 0.95; transform: scale(1.08); }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+
+.animate-crack-flash {
+  animation: crackFlash 0.38s ease-out forwards;
+}
+
+@keyframes shockwaveBurst {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+    border-width: 4px;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.animate-shockwave-burst {
+  animation: shockwaveBurst 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shardExplode {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+    filter: brightness(1.35);
+  }
+  20% {
+    opacity: 1;
+    filter: brightness(1.65);
+  }
+  100% {
+    transform: translate3d(var(--sx, 0px), var(--sy, 0px), 0) rotate(var(--srot, 25deg)) scale(var(--ssc, 0.45));
+    opacity: 0;
+    filter: brightness(0.9);
+  }
+}
+
+.animate-shard-explode {
+  animation: shardExplode 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes logoShatterExit {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.22);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-logo-shatter-exit {
+  animation: logoShatterExit 0.46s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Hide scrollbars cleanly for horizontal carousels & vertical Reels */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ring-beat,
+  .animate-orange-orbit,
+  .animate-orange-orbit-reverse,
+  .animate-mirror-sheen,
+  .animate-mirror-crack,
+  .animate-mirror-shake,
+  .animate-crack-flash,
+  .animate-shockwave-burst,
+  .animate-shard-explode,
+  .animate-logo-shatter-exit {
+    animation: none;
+  }
+}
